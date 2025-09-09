@@ -1,0 +1,416 @@
+/* Registration Component CSS - Desktop Only */
+.container {
+    min-height: calc(100vh - 100px);
+    background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 25%, #16213e 75%, #0f3460 100%);
+    padding: 3rem 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.08) 0%, transparent 60%),
+      radial-gradient(circle at 80% 80%, rgba(0, 191, 255, 0.06) 0%, transparent 60%),
+      radial-gradient(circle at 50% 10%, rgba(0, 255, 191, 0.04) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  
+  .row {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    box-shadow: 
+      0 30px 60px rgba(0, 0, 0, 0.4),
+      0 0 80px rgba(0, 212, 255, 0.1);
+    overflow: hidden;
+    transition: all 0.4s ease;
+    animation: slideInUp 0.9s ease-out;
+    margin-bottom: 2rem;
+  }
+  
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 
+      0 40px 80px rgba(0, 0, 0, 0.5),
+      0 0 100px rgba(0, 212, 255, 0.2);
+  }
+  
+  .card-header {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.25) 0%, rgba(0, 191, 255, 0.15) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 1rem;
+    position: relative;
+  }
+  
+  .card-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00d4ff, #00bfff, #00ffbf, #00d4ff);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+  
+  .card-header h3 {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 2.2rem;
+    margin: 0;
+    text-shadow: 0 3px 15px rgba(0, 212, 255, 0.4);
+    position: relative;
+  }
+  
+  .card-header h3::after {
+    position: absolute;
+    top: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: #00d4ff;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  
+  .card-body {
+    padding: 3rem 2.5rem;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  
+  /* Alert Styles */
+  .alert {
+    border: none;
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    position: relative;
+    animation: slideInDown 0.5s ease-out;
+  }
+  
+  .alert-success {
+    background: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    box-shadow: 0 8px 25px rgba(46, 204, 113, 0.2);
+  }
+  
+  .alert-danger {
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    box-shadow: 0 8px 25px rgba(231, 76, 60, 0.2);
+  }
+  
+  .btn-close {
+    filter: invert(1);
+    opacity: 0.8;
+  }
+  
+  .btn-close:hover {
+    opacity: 1;
+  }
+  
+  /* Form Styles */
+  .form-label {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+  }
+  
+  .form-label::before {
+    content: '';
+    position: absolute;
+    left: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 2px;
+    background: #00d4ff;
+    border-radius: 2px;
+  }
+  
+  .form-control {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    color: #ffffff;
+    padding: 1rem 1.3rem;
+    font-size: 1.05rem;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(15px);
+    position: relative;
+  }
+  
+  .form-control:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #00d4ff;
+    box-shadow: 
+      0 0 0 0.25rem rgba(0, 212, 255, 0.25),
+      0 0 25px rgba(0, 212, 255, 0.3),
+      inset 0 0 20px rgba(0, 212, 255, 0.1);
+    color: #ffffff;
+    transform: scale(1.02);
+  }
+  
+  .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+    font-style: italic;
+  }
+  
+  .form-text {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    padding-left: 0.5rem;
+  }
+  
+  /* Password Validation */
+  .text-danger {
+    color: #ff6b7a !important;
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(255, 107, 122, 0.3);
+  }
+  
+  /* Button Styles */
+  .btn-primary {
+    background: linear-gradient(135deg, #00d4ff 0%, #00bfff 50%, #0099cc 100%);
+    border: none;
+    border-radius: 14px;
+    padding: 1.2rem 2.5rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+  }
+  
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+  }
+  
+  .btn-primary:hover::before {
+    left: 100%;
+  }
+  
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #00bfff 0%, #0099cc 50%, #007acc 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 212, 255, 0.5);
+  }
+  
+  .btn-primary:active {
+    transform: translateY(-1px);
+  }
+  
+  .btn-primary:disabled {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.4);
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+  }
+  
+  /* Loading Spinner */
+  .spinner-border-sm {
+    width: 1.2rem;
+    height: 1.2rem;
+    border-width: 2px;
+  }
+  
+  /* Secondary Button */
+  .btn-outline-secondary {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.8);
+    background: transparent;
+    border-radius: 10px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .btn-outline-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #00d4ff;
+    color: #00d4ff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 212, 255, 0.3);
+  }
+  
+  /* Text and Links */
+  .text-center p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0;
+    font-size: 1.05rem;
+  }
+  
+  /* Information Card */
+  .card:last-child {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    animation: slideInUp 1.2s ease-out;
+  }
+  
+  .card:last-child .card-body {
+    padding: 2rem;
+  }
+  
+  .card-title {
+    color: #00d4ff;
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  
+  .card-text {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+  
+  /* Animations */
+  @keyframes slideInUp {
+    from {
+      transform: translateY(60px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideInDown {
+    from {
+      transform: translateY(-30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  
+  /* Focus states for accessibility */
+  .form-control:focus,
+  .btn:focus {
+    outline: none;
+  }
+  
+  /* Form validation states */
+  .form-control.is-valid {
+    border-color: #2ecc71;
+    box-shadow: 
+      0 0 0 0.25rem rgba(46, 204, 113, 0.25),
+      0 0 15px rgba(46, 204, 113, 0.3);
+  }
+  
+  .form-control.is-invalid {
+    border-color: #e74c3c;
+    box-shadow: 
+      0 0 0 0.25rem rgba(231, 76, 60, 0.25),
+      0 0 15px rgba(231, 76, 60, 0.3);
+  }
+  
+  /* Enhanced hover effects for the main card */
+  .card:first-child::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(0, 212, 255, 0.03), transparent);
+    transform: rotate(45deg);
+    transition: all 0.5s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .card:first-child:hover::after {
+    opacity: 1;
+    animation: rotate 3s linear infinite;
+  }
+  
+  @keyframes rotate {
+    0% {
+      transform: rotate(45deg);
+    }
+    100% {
+      transform: rotate(405deg);
+    }
+  }
+  
+  /* Grid system enhancement */
+  .d-grid {
+    margin-top: 2rem;
+  }
+  
+  /* Icon enhancements for alerts */
+  .bi {
+    font-size: 1.1rem;
+  }
+  
+  /* Enhanced form group spacing */
+  .mb-3, .mb-4 {
+    position: relative;
+  }
+  
+  /* Success state animation */
+  .alert-success {
+    animation: pulse 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 8px 25px rgba(46, 204, 113, 0.2);
+    }
+    100% {
+      box-shadow: 0 8px 35px rgba(46, 204, 113, 0.4);
+    }
+  }

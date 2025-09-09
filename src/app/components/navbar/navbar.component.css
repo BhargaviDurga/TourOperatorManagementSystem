@@ -1,0 +1,171 @@
+/* .navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+  }
+  
+  .navbar-nav .nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+  
+  .navbar-nav .nav-link:hover {
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+  
+  .navbar-nav .nav-link.active {
+    font-weight: bold;
+    color: #fff !important;
+  }
+  
+  .dropdown-menu {
+    border: none;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  }
+  
+  .dropdown-item {
+    transition: background-color 0.2s ease;
+  }
+  
+  .dropdown-item-text {
+    color: #6c757d;
+    font-size: 0.875rem;
+  }
+*/
+/* Navbar Component CSS */
+.navbar {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  padding: 0.75rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #00d4ff !important;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.navbar-brand::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover::before {
+  transform: scaleX(1);
+}
+
+.navbar-brand:hover {
+  color: #00bfff !important;
+  transform: translateY(-2px);
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.8);
+}
+
+.navbar-nav {
+  gap: 0.5rem;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 500;
+  padding: 0.75rem 1.2rem !important;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.nav-link:hover::before {
+  left: 100%;
+}
+
+.nav-link:hover {
+  color: #00d4ff !important;
+  background: rgba(0, 212, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+.nav-link:active,
+.nav-link.active {
+  background: rgba(0, 212, 255, 0.2) !important;
+  color: #00d4ff !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Special styling for logout button */
+.nav-link[style*="cursor: pointer"] {
+  background: linear-gradient(45deg, #ff4757, #ff3838);
+  border: 1px solid rgba(255, 71, 87, 0.3);
+}
+
+.nav-link[style*="cursor: pointer"]:hover {
+  background: linear-gradient(45deg, #ff3838, #ff2f2f);
+  color: white !important;
+  box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+}
+
+/* Container fluid adjustments */
+.container-fluid {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+  .navbar-nav {
+    margin-top: 1rem;
+    padding: 1rem 0;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  
+  .nav-link {
+    margin: 0.2rem 0;
+  }
+}
+
+/* Animation for navbar toggle */
+.navbar-toggler {
+  border: none;
+  padding: 0.25rem 0.5rem;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 212, 255, 0.25);
+}
+
+/* Glowing effect for active routes */
+.router-link-active {
+  background: linear-gradient(45deg, rgba(0, 212, 255, 0.2), rgba(0, 191, 255, 0.1)) !important;
+  color: #00d4ff !important;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}

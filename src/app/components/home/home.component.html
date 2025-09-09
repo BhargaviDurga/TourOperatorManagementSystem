@@ -1,0 +1,208 @@
+<!-- Hero Section -->
+<section class="hero-section bg-primary text-white py-5">
+    <div class="container">
+      <div class="row align-items-center min-vh-75">
+        <div class="col-lg-6">
+          <h1 class="display-4 fw-bold mb-4">
+            Transform Your Tour Operations
+          </h1>
+          <p class="lead mb-4">
+            The ultimate solution for managing buses, trips, and assignments. Streamline your tour company operations 
+            with our powerful and intuitive management system.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-5">
+            <button class="btn btn-light btn-lg px-4 py-2" (click)="onGetStartedClick()">
+              <i class="bi bi-rocket-takeoff me-2"></i>
+              {{ isLoggedIn ? 'Go to Dashboard' : 'Get Started Free' }}
+            </button>
+            <button class="btn btn-outline-light btn-lg px-4 py-2" (click)="onLearnMoreClick()">
+              <i class="bi bi-info-circle me-2"></i>
+              Learn More
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center">
+          <!-- <div class="hero-image bg-white rounded-3 p-4 shadow-lg"> -->
+            <!-- <i class="bi bi-bus-front display-1 text-primary"></i>
+            <div class="mt-3">
+              <i class="bi bi-geo-alt display-4 text-success me-3"></i>
+              <i class="bi bi-calendar-check display-4 text-info"></i>
+            </div> -->
+            <div class="hero-image-container p-3 mx-auto" style="max-width: 600px;">
+              <!-- Replace the src with your actual image -->
+              <img src="intro.png" alt="Floating Bus Image" class="hero-img">
+          </div>
+          <!-- </div> -->
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Statistics Section -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-md-3 col-6 mb-4">
+          <div class="stat-item">
+            <i class="bi bi-bus-front display-4 text-primary mb-2"></i>
+            <h3 class="fw-bold">{{ stats.totalBuses }}+</h3>
+            <p class="text-muted">Buses Managed</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 mb-4">
+          <div class="stat-item">
+            <i class="bi bi-geo-alt display-4 text-success mb-2"></i>
+            <h3 class="fw-bold">{{ stats.totalTrips }}+</h3>
+            <p class="text-muted">Trips Scheduled</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 mb-4">
+          <div class="stat-item">
+            <i class="bi bi-people display-4 text-warning mb-2"></i>
+            <h3 class="fw-bold">{{ stats.happyCustomers | number }}+</h3>
+            <p class="text-muted">Happy Customers</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 mb-4">
+          <div class="stat-item">
+            <i class="bi bi-award display-4 text-danger mb-2"></i>
+            <h3 class="fw-bold">{{ stats.yearsExperience }}+</h3>
+            <p class="text-muted">Years Experience</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Features Section -->
+  <section id="features" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">Powerful Features</h2>
+        <p class="lead text-muted">Everything you need to manage your tour operations efficiently</p>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4" *ngFor="let feature of features">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+              <div class="feature-icon mb-3">
+                <i class="bi {{ feature.icon }} display-4 text-{{ feature.color }}"></i>
+              </div>
+              <h5 class="card-title fw-bold">{{ feature.title }}</h5>
+              <p class="card-text text-muted">{{ feature.description }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- How It Works Section -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">How It Works</h2>
+        <p class="lead text-muted">Simple steps to transform your tour operations</p>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <div class="text-center">
+            <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+              <span class="h4 mb-0">1</span>
+            </div>
+            <h4 class="fw-bold mb-3">Add Your Fleet</h4>
+            <p class="text-muted">Register your buses with detailed specifications including capacity, fuel type, and model information.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+          <div class="text-center">
+            <div class="step-number bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+              <span class="h4 mb-0">2</span>
+            </div>
+            <h4 class="fw-bold mb-3">Create Trips</h4>
+            <p class="text-muted">Define your tour routes with starting points, destinations, durations, and pricing.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+          <div class="text-center">
+            <div class="step-number bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+              <span class="h4 mb-0">3</span>
+            </div>
+            <h4 class="fw-bold mb-3">Schedule & Manage</h4>
+            <p class="text-muted">Assign buses to trips, track passengers, and manage your entire operation from one dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Testimonials Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">What Our Customers Say</h2>
+        <p class="lead text-muted">Join hundreds of satisfied tour companies</p>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 mb-4" *ngFor="let testimonial of testimonials">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center mb-3">
+                <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3">
+                  <span class="fw-bold">{{ testimonial.avatar }}</span>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">{{ testimonial.name }}</h6>
+                  <small class="text-muted">{{ testimonial.role }}, {{ testimonial.company }}</small>
+                </div>
+              </div>
+              <p class="card-text">"{{ testimonial.content }}"</p>
+              <div class="rating">
+                <i class="bi bi-star-fill text-warning" *ngFor="let star of getStars(testimonial.rating)"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Final CTAs Section -->
+  <section class="py-5 bg-primary text-white">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+          <h2 class="display-6 fw-bold mb-4">Ready to Transform Your Tour Operations?</h2>
+          <p class="lead mb-4">Join thousands of tour companies that trust our system to manage their operations efficiently.</p>
+          <div class="d-flex flex-wrap gap-3 justify-content-center">
+            <button class="btn btn-light btn-lg px-4 py-2" (click)="navigateTo('register')">
+              <i class="bi bi-person-plus me-2"></i>
+              Start Free Trial
+            </button>
+            <button class="btn btn-outline-light btn-lg px-4 py-2" (click)="navigateTo('login')">
+              <i class="bi bi-box-arrow-in-right me-2"></i>
+              Sign In
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h5 class="fw-bold">Tour Management System</h5>
+          <p class="text-muted">The ultimate solution for modern tour operations management.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="text-muted mb-0">&copy; 2024 Tour Management System. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>

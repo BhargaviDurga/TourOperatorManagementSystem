@@ -1,0 +1,104 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card shadow">
+          <div class="card-header text-white text-center">
+            <h3 class="mb-0">Create Account</h3>
+          </div>
+          <div class="card-body p-4">
+            <!-- Success Message -->
+            <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+              <i class="bi bi-check-circle-fill me-2"></i>
+              {{ successMessage }}
+              <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+            </div>
+  
+            <!-- Error Message -->
+            <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              {{ errorMessage }}
+              <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+            </div>
+  
+            <form #registrationForm="ngForm" (ngSubmit)="onSubmit()">
+              <!-- Username Field -->
+              <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" 
+                       name="username" [(ngModel)]="user.username" 
+                       required minlength="3" 
+                       placeholder="Enter your username">
+                <div class="form-text">Must be at least 3 characters long.</div>
+              </div>
+  
+              <!-- Email Field -->
+              <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email" 
+                       name="email" [(ngModel)]="user.email" 
+                       required email
+                       placeholder="Enter your email">
+                <div class="form-text">We'll never share your email with anyone else.</div>
+              </div>
+  
+              <!-- Password Field -->
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" 
+                       name="password" [(ngModel)]="user.password" 
+                       required minlength="6"
+                       placeholder="Enter your password">
+                <div class="form-text">Must be at least 6 characters long.</div>
+              </div>
+  
+              <!-- Confirm Password Field -->
+              <div class="mb-4">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" id="confirmPassword" 
+                       name="confirmPassword" [(ngModel)]="confirmPassword" 
+                       required
+                       placeholder="Confirm your password">
+                <div *ngIf="user.password && confirmPassword && user.password !== confirmPassword" 
+                     class="text-danger small mt-1">
+                  Passwords do not match.
+                </div>
+              </div>
+  
+              <!-- Submit Button -->
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg" 
+                        [disabled]="!isFormValid() || isLoading">
+                  <span *ngIf="!isLoading">Create Account</span>
+                  <span *ngIf="isLoading">
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    Creating Account...
+                  </span>
+                </button>
+              </div>
+            </form>
+  
+            <!-- Login Link -->
+            <div class="text-center mt-4">
+              <p class="mb-0">Already have an account?</p>
+              <a routerLink="/login" class="btn btn-outline-secondary btn-sm mt-2">
+                Sign In Here
+              </a>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Additional Information -->
+        <div class="text-center mt-4">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Why Register?</h5>
+              <p class="card-text small">
+                Create an account to manage buses, trips, and assignments for your tour operations.
+                Access all features and manage your fleet efficiently.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
